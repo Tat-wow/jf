@@ -1,18 +1,17 @@
 package ru.samsung.gamestudio.views;
-import com.badlogic.gdx.graphics.Texture;
+
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 public class TextView extends View{
 
-    private BitmapFont font;
-    private String text;
+    protected BitmapFont font;
+    protected String text;
 
     public TextView(BitmapFont font, float x, float y) {
         super(x, y);
         this.font = font;
-
     }
 
     public TextView(BitmapFont font, float x, float y, String text) {
@@ -33,11 +32,12 @@ public class TextView extends View{
 
     @Override
     public void draw(SpriteBatch batch) {
-        font.draw(batch, text, x, y);
+        font.draw(batch, text, x, y + height);
     }
 
     @Override
     public void dispose() {
         font.dispose();
     }
+
 }
